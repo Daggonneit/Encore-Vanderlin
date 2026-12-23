@@ -177,15 +177,28 @@
 
 //  ARTICLES  RIGHT HERE! THAT'S RIGHT!
 
-/datum/inqports/articles/psycrosssilver
-	name = "1 Silver Psycross"
-	item_type = /obj/item/clothing/neck/psycross/silver
-	marquescost = 14
+/datum/inqports/articles/quicksilver
+	name = "1 Quicksilver Poultice"
+	item_type = /obj/item/quicksilver
+	marquescost = 6
 
+/datum/inqports/articles/psycrosssilver
+	name = "1 Silver Angrosian Aspekter"
+	item_type = /obj/item/clothing/neck/psycross/silver
+	marquescost = 2
+
+/datum/inqports/articles/psycrosssilver
+	name = "1 Silvered Elemental Aspekter"
+	item_type = /obj/item/clothing/neck/psycross/silver/divine
+	marquescost = 2
+
+
+/*
 /datum/inqports/articles/psycross
 	name = "1 Psycross"
 	item_type = /obj/item/clothing/neck/psycross
 	marquescost = 2
+*/
 
 /datum/inqports/articles/indexaccused
 	name = "3 INDEXERs, 3 Accusations"
@@ -254,7 +267,7 @@
 /datum/inqports/equipment/puffer
 	name = "1 Puffer, 4 lead bullets and powder flask"
 	item_type = /obj/structure/closet/crate/chest/inqcrate/equipment/puffer
-	marquescost = 16
+	marquescost = 10
 	maximum = 1
 
 /obj/structure/closet/crate/chest/inqcrate/equipment/puffer/populate_contents()
@@ -265,28 +278,27 @@
 /datum/inqports/equipment/blunderbuss
 	name = "1 Blunderbuss, 4 lead pellets and powder flask"
 	item_type = /obj/structure/closet/crate/chest/inqcrate/equipment/blunderbuss
-	marquescost = 16
+	marquescost = 14
 	maximum = 1
 
 /obj/structure/closet/crate/chest/inqcrate/equipment/blunderbuss/populate_contents()
 	new /obj/item/gun/ballistic/powder/wheellock/blunderbuss(src)
 	new /obj/item/storage/belt/pouch/pellets(src)
 	new /obj/item/reagent_containers/glass/bottle/aflask(src)
-/*
-//Added this and then realized it wasn't actually in the bounty and I'm just stupid. It's staying here incase somebody wants it.
+
 
 /datum/inqports/equipment/musket
 	name = "1 Musket with bayonet, 4 lead bullets and powder flask"
 	item_type = /obj/structure/closet/crate/chest/inqcrate/equipment/musket
-	marquescost = 30 //needs balancing
+	marquescost = 16 //needs balancing
 	maximum = 1
 
-/obj/structure/closet/crate/chest/inqcrate/equipment/musket/PopulateContents()
+/obj/structure/closet/crate/chest/inqcrate/equipment/musket/populate_contents()
 	new /obj/item/gun/ballistic/powder/musket(src)
 	new /obj/item/weapon/knife/dagger/bayonet(src)
 	new /obj/item/storage/belt/pouch/bullets(src)
 	new /obj/item/reagent_containers/glass/bottle/aflask(src)
-*/
+
 
 /datum/inqports/equipment/lantern
 	name = "3 Iron Lamptern"

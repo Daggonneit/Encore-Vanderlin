@@ -798,18 +798,102 @@
 /datum/stress_event/soulchurnerhorror
 	timer = 10 SECONDS
 	stress_change = 50
-	desc = span_red("The horrid wails of the dead call for relief! WHAT HAVE I DONE?!")
+
+/datum/stress_event/soulchurnerhorror/get_desc(mob/living/user)
+	if(!user?.patron)
+		return span_red("My connection to the divine has been severed.")
+
+	switch(user.patron.type)
+		if(/datum/patron/divine/visires)
+			return span_red("A sudden cold sensation grips my heart, hissing and sputtering like burning kindling tossed in water, as I am sundered from the warmth of Visires' flame.")
+		if(/datum/patron/divine/akan)
+			return span_red("A horrific feeling of suffocating stillness takes hold, the very air around me turning stagnant as the freedom of Akan's winds forsakes me.")
+		if(/datum/patron/divine/valdala)
+			return span_red("The grief in your heart freezes, like ice in your veins. It's like you've suffered the loss all over again, as your connection to Valdala is severed.")
+		if(/datum/patron/divine/mjallidhorn)
+			return span_red("Suddenly I'm aware of an absence in my chest, the loss of a righteous fury, as I become deaf to Mjallidhorn's warcry.")
+		if(/datum/patron/divine/mordsol)
+			return span_red("You falter, the righteous certainty in your soul giving way to doubt. You can no longer feel Mordsol's shield fortifying you.")
+		if(/datum/patron/divine/erdl)
+			return span_red("You suddenly feel like you can hardly breathe, terror gripping you. You can no longer feel Erdl's inscrutable gaze - death could come at a moment's notice.")
+		if(/datum/patron/divine/pomette)
+			return span_red("Your heart falters, scrambling to hold onto its innocence. Where once you heard Pomette's laughter, you hear only silence.")
+		if(/datum/patron/divine/gani)
+			return span_red("A horrible anxiety grips your heart and creeps through you like choking roots. You feel truly alone, as you are ripped from Gani's embrace.")
+		if(/datum/patron/divine/iliope)
+			return span_red("The laughing stops. For the first time for as long as you can remember, you are not a character on a stage anymore. The gaze of scrutiny that replaces Iliope's japery is unbearable.")
+		if(/datum/patron/divine/golerkanh)
+			return span_red("The smith's hammer falls, yet you do not hear the satisfying ring of metal follow. It is not a discordant mistake to correct, it is simply... nothing. You no longer sense Goler Kanh; what could your next step possibly be without a muse?")
+		if(/datum/patron/inhumen/deceivers)
+			return span_red("All at once, the sky loses its luster. The countless immutable stars dim, no longer shining for you alone. You cannot feel Their love - forsaken by the one you forsook all for.")
+		if(/datum/patron/inhumen/envy)
+			return span_red("A blackened hand seems to arise from the edges of your periphery, grasping to blind your vision from behind. Through its palms, you see clearly now, as a ghastly mist pushes the essence of Thauma away from your surroundings.")
+		if(/datum/patron/inhumen/archdevils)
+			return span_red("The roiling madness from the depths below suddenly halts, deafening to you the ceaseless cries of cannibalistic evolution. When was the last time silence felt like solance to you? In this moment of dim clarity, you almost feel like yourself again, before the corruption and blood; just for a moment. It's agonising.")
+		if(/datum/patron/inhumen/hertannea)
+			return span_red("Abruptly, you're pulled from your stupor, like a bucket of cold water and ice needles has been poured onto you. You see your face in the muddy reflection, all of your perceived flaws highlighted and worsened. Is it any wonder nobody could ever love you?")
+		if(/datum/patron/inhumen/sages)
+			return span_red("You suddenly become acutely aware of a familiar buzzing sensation that soothes your skin. It feels like the Thauma of your surroundings is being sizzled away, and along with it whatever godly connections it once had. It's comforting.")
+	return span_red("My connection to the divine has been severed.")
 
 /datum/stress_event/soulchurner
 	timer = 1 MINUTES
-	stress_change = 10
-	desc = span_red("The horrid wails of the dead call for relief!")
+	stress_change = 5
+
+/datum/stress_event/soulchurner/get_desc(mob/living/user)
+	if(!user?.patron)
+		return span_red("My connection to the divine has been severed.")
+
+	switch(user.patron.type)
+		if(/datum/patron/divine/visires)
+			return span_red("A sudden cold sensation grips my heart, hissing and sputtering like burning kindling tossed in water, as I am sundered from the warmth of Visires' flame.")
+		if(/datum/patron/divine/akan)
+			return span_red("A horrific feeling of suffocating stillness takes hold, the very air around me turning stagnant as the freedom of Akan's winds forsakes me.")
+		if(/datum/patron/divine/valdala)
+			return span_red("The grief in your heart freezes, like ice in your veins. It's like you've suffered the loss all over again, as your connection to Valdala is severed.")
+		if(/datum/patron/divine/mjallidhorn)
+			return span_red("Suddenly I'm aware of an absence in my chest, the loss of a righteous fury, as I become deaf to Mjallidhorn's warcry.")
+		if(/datum/patron/divine/mordsol)
+			return span_red("You falter, the righteous certainty in your soul giving way to doubt. You can no longer feel Mordsol's shield fortifying you.")
+		if(/datum/patron/divine/erdl)
+			return span_red("You suddenly feel like you can hardly breathe, terror gripping you. You can no longer feel Erdl's inscrutable gaze - death could come at a moment's notice.")
+		if(/datum/patron/divine/pomette)
+			return span_red("Your heart falters, scrambling to hold onto its innocence. Where once you heard Pomette's laughter, you hear only silence.")
+		if(/datum/patron/divine/gani)
+			return span_red("A horrible anxiety grips your heart and creeps through you like choking roots. You feel truly alone, as you are ripped from Gani's embrace.")
+		if(/datum/patron/divine/iliope)
+			return span_red("The laughing stops. For the first time for as long as you can remember, you are not a character on a stage anymore. The gaze of scrutiny that replaces Iliope's japery is unbearable.")
+		if(/datum/patron/divine/golerkanh)
+			return span_red("The smith's hammer falls, yet you do not hear the satisfying ring of metal follow. It is not a discordant mistake to correct, it is simply... nothing. You no longer sense Goler Kanh; what could your next step possibly be without a muse?")
+		if(/datum/patron/inhumen/deceivers)
+			return span_red("All at once, the sky loses its luster. The countless immutable stars dim, no longer shining for you alone. You cannot feel Their love - forsaken by the one you forsook all for.")
+		if(/datum/patron/inhumen/envy)
+			return span_red("A blackened hand seems to arise from the edges of your periphery, grasping to blind your vision from behind. Through its palms, you see clearly now, as a ghastly mist pushes the essence of Thauma away from your surroundings.")
+		if(/datum/patron/inhumen/archdevils)
+			return span_red("The roiling madness from the depths below suddenly halts, deafening to you the ceaseless cries of cannibalistic evolution. When was the last time silence felt like solance to you? In this moment of dim clarity, you almost feel like yourself again, before the corruption and blood; just for a moment. It's agonising.")
+		if(/datum/patron/inhumen/hertannea)
+			return span_red("Abruptly, you're pulled from your stupor, like a bucket of cold water and ice needles has been poured onto you. You see your face in the muddy reflection, all of your perceived flaws highlighted and worsened. Is it any wonder nobody could ever love you?")
+		if(/datum/patron/inhumen/sages)
+			return span_red("You suddenly become acutely aware of a familiar buzzing sensation that soothes your skin. It feels like the Thauma of your surroundings is being sizzled away, and along with it whatever godly connections it once had. It's comforting.")
+	return span_red("My connection to the divine has been severed.")
 
 
 /datum/stress_event/soulchurnerangros
 	timer = 1 MINUTES
 	stress_change = 1
-	desc = span_red("The horrid wails of the dead call for relief! I can ENDURE such calls...")
+
+/datum/stress_event/soulchurnerangros/get_desc(mob/living/user)
+	if(!user?.patron)
+		return span_red("My connection to the divine has been severed.")
+
+	switch(user.patron.type)
+		if(/datum/patron/angros)
+			return span_red("Panic, fear, despair - a flurry of dreadful emotions hits you all at once as you suddenly feel your prayers to Angros dissolve into nothing. The Worldflame dims, almost imperceptably, but you see it.")
+		if(/datum/patron/angros/extremist)
+			return span_red("You feel like you've fallen and hit the ground, all the air knocked out of your lungs in an instant. Your connection to Angros is smothered like a guttering candle, and all of your rage turns inward with nowhere else to go. Why won't He wake up? How much longer will it take? Why won't He listen to me? What am I even doing this for?")
+	return span_red("My connection to the divine has been severed.")
+
+
 
 /datum/stress_event/wet_cloth
 	stress_change = 1

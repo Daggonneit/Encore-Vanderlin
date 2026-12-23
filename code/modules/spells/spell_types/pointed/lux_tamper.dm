@@ -2,15 +2,15 @@
 	name = "WEEP"
 	spell_type = SPELL_ANGROSIC_MIRACLE
 	spell_flags = SPELL_ANGROS
-
+	desc = "Merge your thauma with that of another, and take their wounds upon yourself."
 	spell_cost = 40
 	charge_time = 1
 	cast_range = 2
 	sound = 'sound/magic/psydonbleeds.ogg'
 	invocation = "I BLEED, SO THAT YOU MIGHT ENDURE!"
-	invocation_type = "shout"
+	invocation_type = "none"
 	associated_skill = /datum/attribute/skill/magic/holy
-	cooldown_time = 1 MINUTES // 60 seconds cooldown
+	cooldown_time = 30 SECONDS // 60 seconds cooldown
 	button_icon_state = "WEEP"
 
 /datum/action/cooldown/spell/angroslux_tamper/cast(mob/living/carbon/human/H)
@@ -34,8 +34,14 @@
 		var/mob/living/carbon/human/C_target = H
 		var/mob/living/carbon/human/C_caster = user
 		var/list/datum/wound/tw_List = C_target.get_wounds()
+		var/has_transferable_injury = FALSE
+		for(var/datum/injury/injury in C_target.all_injuries)
+			if(injury.can_heal())
+				has_transferable_injury = TRUE
+				break
 
-		if(!tw_List.len)
+		if(!length(tw_List) && !has_transferable_injury)
+			to_chat(user, span_warning("[H] has no wounds to transfer."))
 			return FALSE
 
 		//Transfer wounds from each bodypart.

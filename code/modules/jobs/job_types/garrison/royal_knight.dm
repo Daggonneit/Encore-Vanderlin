@@ -1,5 +1,7 @@
 /datum/job/royalknight
 	title = JOB_ROYAL_KNIGHT
+	unique_alt_honororary = TRUE
+	alt_honorary_female = list("Ser", "Lady")
 	tutorial = "You are a knight of the Shirleighs, elevated by your skill and steadfast devotion. \
 	Sworn to protect the royal family, you stand as their shield, upholding their rule with steel and sacrifice. \
 	Yet service is not without its trials, and your loyalty will be tested in ways both seen and unseen. \

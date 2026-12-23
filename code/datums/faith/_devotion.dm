@@ -197,9 +197,10 @@
 
 /datum/devotion/proc/make_gmtemplar()
 	devotion = 150
+	max_devotion = 800
 	progression = CLERIC_REQ_2
 	max_progression = CLERIC_REQ_2
-	passive_devotion_gain = 0.2
+	passive_devotion_gain = 0.5
 	miracles_extra += list(
 		/datum/action/cooldown/spell/undirected/touch/orison,
 	)

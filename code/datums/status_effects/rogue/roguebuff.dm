@@ -578,7 +578,7 @@
 #define CRANKBOX_FILTER "crankboxbuff_glow"
 /atom/movable/screen/alert/status_effect/buff/churnerprotection
 	name = "Magick Distorted"
-	desc = "The wailing box is disrupting magicks around me!"
+	desc = "The music box is disrupting magicks around me!"
 	icon_state = "buff"
 
 /datum/status_effect/buff/churnerprotection
@@ -593,14 +593,18 @@
 	var/filter = owner.get_filter(CRANKBOX_FILTER)
 	if (!filter)
 		owner.add_filter(CRANKBOX_FILTER, 2, list("type" = "outline", "color" = outline_colour, "alpha" = 200, "size" = 1))
-	to_chat(owner, span_warning("I feel the wailing box distorting magicks around me!"))
+	to_chat(owner, span_warning("I feel the music box distorting magicks around me! I am protected from their ill effects!"))
 	ADD_TRAIT(owner, TRAIT_ANTIMAGIC, REF(src))
+	ADD_TRAIT(owner, TRAIT_NOFIRE, REF(src))
+	ADD_TRAIT(owner, TRAIT_AKAN_CURSE, REF(src))
 
 /datum/status_effect/buff/churnerprotection/on_remove()
 	. = ..()
-	to_chat(owner, span_warning("The wailing box's protection fades..."))
+	to_chat(owner, span_warning("The music box's protection fades..."))
 	owner.remove_filter(CRANKBOX_FILTER)
 	REMOVE_TRAIT(owner, TRAIT_ANTIMAGIC, REF(src))
+	REMOVE_TRAIT(owner, TRAIT_NOFIRE, REF(src))
+	REMOVE_TRAIT(owner, TRAIT_AKAN_CURSE, REF(src))
 
 #undef CRANKBOX_FILTER
 
@@ -613,7 +617,7 @@
 /datum/status_effect/buff/churnernegative
 	id ="soulchurnernegative"
 	alert_type = /atom/movable/screen/alert/status_effect/buff/churnernegative
-	duration = 23 SECONDS
+	duration = 30 SECONDS
 	tick_interval = STATUS_EFFECT_NO_TICK
 
 /datum/status_effect/buff/churnernegative/on_apply()

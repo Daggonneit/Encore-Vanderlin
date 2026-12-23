@@ -98,7 +98,7 @@
 		soundloop.start()
 		var/songhearers = view(7, user)
 		for(var/mob/living/carbon/human/fixation in songhearers)
-			to_chat(fixation,span_cultsmall("[user] begins cranking the soul churner..."))
+			to_chat(fixation,span_cultsmall("[user] begins cranking the music box..."))
 	if(!cranking)
 		soundloop.stop()
 		user.remove_status_effect(/datum/status_effect/buff/cranking_soulchurner)
@@ -146,27 +146,6 @@
 	var/pulse = 0
 	var/ticks_to_apply = 10
 
-	var/list/patron_lines = list(
-		/datum/patron/divine/visires = list("A sudden cold sensation grips my heart, hissing and sputtering like burning kindling tossed in water, as I am sundered from the warmth of Visires' flame."),
-		/datum/patron/divine/akan = list("A horrific feeling of suffocating stillness takes hold, the very air around me turning stagnant as the freedom of Akan's winds forsakes me."),
-		/datum/patron/divine/valdala = list("The grief in your heart freezes, like ice in your veins. It's like you've suffered the loss all over again, as your connection to Valdala is severed."),
-		/datum/patron/divine/mjallidhorn = list("Suddenly I'm aware of an absence in my chest, the loss of a righteous fury, as I become deaf to Mjallidhorn's warcry."),
-		/datum/patron/divine/mordsol = list("You falter, the righteous certainty in your soul giving way to doubt. You can no longer feel Mordsol's shield fortifying you."),
-		/datum/patron/divine/erdl = list("You suddenly feel like you can hardly breathe, terror gripping you. You can no longer feel Erdl's inscrutable gaze - death could come at a moment's notice."),
-		/datum/patron/divine/pomette = list("Your heart falters, scrambling to hold onto its innocence. Where once you heard Pomette's laughter, you hear only silence."),
-		/datum/patron/divine/gani =list("A horrible anxiety grips your heart and creeps through you like choking roots. You feel truly alone, as you are ripped from Gani's embrace."),
-		/datum/patron/divine/iliope = list("The laughing stops. For the first time for as long as you can remember, you are not a character on a stage anymore. The gaze of scrutiny that replaces Iliope's japery is unbearable."),
-		/datum/patron/divine/golerkanh = list("The smith's hammer falls, yet you do not hear the satisfying ring of metal follow. It is not a discordant mistake to correct, it is simply... nothing. You no longer sense Goler Kanh; what could your next step possibly be without a muse?"),
-		/datum/patron/inhumen/deceivers = list("All at once, the sky loses its luster. The countless immutable stars dim, no longer shining for you alone. You cannot feel Their love - forsaken by the one you forsook all for."),
-		/datum/patron/inhumen/envy = list("A blackened hand seems to arise from the edges of your periphery, grasping to blind your vision from behind. Through its palms, you see clearly now, as a ghastly mist pushes the essence of Thauma away from your surroundings."),
-		/datum/patron/inhumen/archdevils = list("The roiling madness from the depths below suddenly halts, deafening to you the ceaseless cries of cannibalistic evolution. When was the last time silence felt like solance to you? In this moment of dim clarity, you almost feel like yourself again, before the corruption and blood; just for a moment. It's agonising."),
-		/datum/patron/inhumen/hertannea = list("Abruptly, you're pulled from your stupor, like a bucket of cold water and ice needles has been poured onto you. You see your face in the muddy reflection, all of your perceived flaws highlighted and worsened. Is it any wonder nobody could ever love you?"),
-		/datum/patron/inhumen/sages = list("You suddenly become acutely aware of a familiar buzzing sensation that soothes your skin. It feels like the Thauma of your surroundings is being sizzled away, and along with it whatever godly connections it once had. It's comforting."),
-		/datum/patron/angros = list("Panic, fear, despair - a flurry of dreadful emotions hits you all at once as you suddenly feel your prayers to Angros dissolve into nothing. The Worldflame dims, almost imperceptably, but you see it."),
-		/datum/patron/angros/extremist = list("You feel like you've fallen and hit the ground, all the air knocked out of your lungs in an instant. Your connection to Angros is smothered like a guttering candle, and all of your rage turns inward with nowhere else to go. Why won't He wake up? How much longer will it take? Why won't He listen to me? What am I even doing this for?"),
-	)
-
-
 /datum/status_effect/buff/cranking_soulchurner/on_creation(mob/living/new_owner, stress, colour)
 	effect_color = "#800000"
 	return ..()
@@ -177,24 +156,24 @@
 	pulse += 1
 	if (pulse >= ticks_to_apply)
 		pulse = 0
-		if(!HAS_TRAIT(owner, TRAIT_INQUISITION))
-			owner.add_stress(/datum/stress_event/soulchurnerhorror)
 		for (var/mob/living/carbon/human/H in hearers(7, owner))
 			if (!H.client || !H.patron)
 				continue
-			if (!H.has_stress_type(/datum/stress_event/soulchurner))
-				var/list/lines = patron_lines[H.patron.type]
-				if(lines)
-					if(istype(H.patron, /datum/patron/angros))
-						H.add_stress(/datum/stress_event/soulchurnerangros)
-						if(HAS_TRAIT(H, TRAIT_INQUISITION))
-							H.apply_status_effect(/datum/status_effect/buff/churnerprotection)
+			if (!H.has_stress_type(/datum/stress_event/soulchurnerangros) || !H.has_stress_type(/datum/stress_event/soulchurner) || !H.has_stress_type(/datum/stress_event/soulchurnerhorror))
+				if (istype(H.patron, /datum/patron/angros))
+					H.add_stress(/datum/stress_event/soulchurnerangros)
+					if (HAS_TRAIT(H, TRAIT_SILVER_BLESSED))
+						H.apply_status_effect(/datum/status_effect/buff/churnerprotection)
 					else
-						H.add_stress(/datum/stress_event/soulchurner)
-						if(!H.has_status_effect(/datum/status_effect/buff/churnernegative))
-							H.apply_status_effect(/datum/status_effect/buff/churnernegative)
-					to_chat(H, (span_hypnophrase("A horrific feeling settles in...")))
-					to_chat(H, (span_cultsmall(pick(lines))))
+						H.apply_status_effect(/datum/status_effect/buff/churnernegative)
+				else if (HAS_TRAIT(H, TRAIT_SILVER_BLESSED))
+					H.add_stress(/datum/stress_event/soulchurner)
+					H.apply_status_effect(/datum/status_effect/buff/churnerprotection)
+				else
+					H.add_stress(/datum/stress_event/soulchurnerhorror)
+					H.apply_status_effect(/datum/status_effect/buff/churnernegative)
+			else
+				return()
 
 /atom/movable/screen/alert/status_effect/buff/censerbuff
 	name = "Inspired by the Aspects."

@@ -1,6 +1,10 @@
 /datum/job/prince
 	title = JOB_PRINCE
 	f_title = JOB_PRINCE_FEM
+	alt_titles = list("Heir")
+	unique_alt_honororary = TRUE
+	alt_honorary = list("Heir")
+	alt_honorary_female = list("Heir", "Prince")
 	tutorial = "You've never felt the gnawing of the winter, \
 	never known the bite of hunger and certainly have never known a honest day's work. \
 	You are as free as any bird in the sky, \

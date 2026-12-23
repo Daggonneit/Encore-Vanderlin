@@ -10,11 +10,13 @@
 /datum/devotion/divine/make_gmtemplar()
 	. = ..()
 	miracles = list(
-		CLERIC_T0 = /datum/action/cooldown/spell/healing,
-		CLERIC_T1 = /datum/action/cooldown/spell/avert/templar,
-		CLERIC_T2 = /datum/action/cooldown/spell/enchantment/holy_flame,
-		CLERIC_T3 = /datum/action/cooldown/spell/status/divine_shield,
+		CLERIC_T0 = list(/datum/action/cooldown/spell/essence/warmth, /datum/action/cooldown/spell/undirected/angrosrespite),
+		CLERIC_T1 = list(/datum/action/cooldown/spell/angrosendure, /datum/action/cooldown/spell/sacred_flame, /datum/action/cooldown/spell/avert/templar),
+		CLERIC_T2 = list(/datum/action/cooldown/spell/angroslux_tamper, /datum/action/cooldown/spell/enchantment/holy_flame, /datum/action/cooldown/spell/aoe/abrogation),
+		CLERIC_T3 = list(/datum/action/cooldown/spell/angrosabsolve, /datum/action/cooldown/spell/status/divine_shield),
 	)
+
+
 
 /datum/devotion/divine/visires
 	miracles = list(

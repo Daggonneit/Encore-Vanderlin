@@ -16,10 +16,10 @@
 	. = ..()
 	enchant(/datum/enchantment/silver)
 
-/obj/item/quicksilver/luxinfused
+/obj/item/quicksilver/thaumainfused //not sure what this is meant to be used for, but swapped it from Lux to Thauma.
 	name = "absolving silver"
-	icon_state = "quicksilverlux"
-	desc = "A daring blend of trace amounts of purifying lux, aberrant blood, and divine silver. This panacea fortifies the anointed's body with blessed silverdust, protecting them from the curses of vampyrism and lycanthropy."
+	icon_state = "quicksilverthauma"
+	desc = "A daring blend of trace amounts of thauma, aberrant blood, and divine silver. This panacea fortifies the anointed's body with blessed silverdust, protecting them from the curses of vampyrism and lycanthropy."
 
 /obj/item/quicksilver/examine(mob/user)
 	. = ..()
@@ -53,7 +53,7 @@
 		return
 
 	if(user.patron in typesof(/datum/patron/inhumen))
-		to_chat(user, span_warning("This whole anointing stuff seems like TEN nonsense. Why prevent the chaos? Besides, this paste burns my fingers."))
+		to_chat(user, span_warning("This whole anointing stuff seems like Katholikon nonsense. Why prevent the chaos? Besides, this paste burns my fingers."))
 		return
 
 	if(user == M)

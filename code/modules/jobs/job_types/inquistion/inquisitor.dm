@@ -1,6 +1,9 @@
 /datum/job/inquisitor
 	title = JOB_PRAFEKT
-	f_title = "Inquisitrix"
+	alt_titles = list("Inquisitor", "Arbiter", "Witch-hunter", "Inquisitrix")
+	unique_alt_honororary = TRUE
+	alt_honorary = list("Inquisitor")
+	alt_honorary_female = list("Inquisitrix, Inquisitor")
 	department_flag = INQUISITION
 	factions = list(FACTION_TOWN, FACTION_CHURCH)
 	total_positions = 1
@@ -8,8 +11,6 @@
 	job_flags = (JOB_ANNOUNCE_ARRIVAL | JOB_SHOW_IN_CREDITS | JOB_EQUIP_RANK | JOB_NEW_PLAYER_JOINABLE)
 	allowed_sexes = list(MALE, FEMALE)
 	allowed_races = RACES_PLAYER_NONDISCRIMINATED
-	honorary = "Inquisitor"
-	honorary_f = "Inquisitrix"
 	//You MUST have an Elementalist or Salvationist character to start. Just so people don't get japed into Oops Suddenly Elementalist/Angrosian!
 	allowed_patrons = list(/datum/patron/divine/centrist, /datum/patron/angros)
 	tutorial = "You have been sent by the Pontifex of the Katholikos as a representative of the militant Katholikon's Inquisition upon Domotan Island. A wretched place, the security of the Elemental Pantheon is of great importance there more than ever. Officially, you are here on diplomatic business, and to help fend off the Daemonic forces imperiling the Island. Unofficially, you work to cast out the sinners from God's house. Heresy of all kinds must be corrected; from heretics that stray too far from doctrine, to poisoned fools that worship devils. The locals fear but respect you due to your ability to fight the Damonic, and Etgard's royalty tolerates you due to your aligned goals against the forces of Hell... but it is probably best to not let them peer too closely, nor for you too get too involved in their business either."
@@ -82,8 +83,6 @@
 
 
 ////Classic Inquisitor with a much more underground twist. Use listening devices, sneak into places to gather evidence, track down suspicious individuals. Has relatively the same utility stats as Confessor, but fulfills a different niche in terms of their combative job as the head honcho.
-
-///The dirty, violent side of the Inquisition. Meant for confrontational, conflict-driven situations as opposed to simply sneaking around and asking questions. Templar with none of the miracles, but with all the muscles and more.
 
 /mob/living/carbon/human/proc/torture_victim()
 	set name = "Extract Confession"
@@ -184,10 +183,9 @@
 		addtimer(TRAIT_CALLBACK_REMOVE(H, TRAIT_RECENTLY_TORTURED, TRAIT_GENERIC), 30 SECONDS)
 
 		var/static/list/faith_lines = list(
-			"DO YOU DENY THE ELEMENTALS?",
-			"WHO IS YOUR GOD?",
-			"ARE YOU FAITHFUL?",
-			"TO WHICH SHEPHERD DO YOU FLOCK TO?",
+			"Do you deny the Aspects?",
+			"To whom do you swear?",
+			"What Faith drives you?",
 		)
 		say(pick(faith_lines), spans = list("torture"))
 		H.emote("painscream")
